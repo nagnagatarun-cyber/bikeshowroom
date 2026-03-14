@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Phoenix Bike Showroom</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+}
+
+/* HEADER */
+
+header{
+background:black;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* NAVIGATION */
+
+nav{
+background:#efebeb;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:black;
+margin:15px;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+nav a:hover{
+color:red;
+}
+
+/* HOME BACKGROUND */
+
+.home-bg{
+background-image:url("Screenshot 2026-03-13 120626.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+height:80vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.home-title{
+font-size:70px;
+color:white;
+text-shadow:3px 3px 10px black;
+}
+
+/* PAGE */
+
+.page{
+display:none;
+}
+
+.container{
+padding:20px;
+text-align:center;
+}
+
+/* BIKE CARDS */
+
+.superbike{
+background:rgb(145, 140, 140);
+padding:15px;
+margin:20px;
+border-radius:10px;
+width:250px;
+display:inline-block;
+text-align:center;
+box-shadow:0 0 10px gray;
+}
+
+.superbike img{
+width:100%;
+border-radius:10px;
+}
+
+/* BUTTON */
+
+button{
+background:black;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:red;
+}
+
+/* MUTE BUTTON */
+
+.mute-btn{
+position:fixed;
+top:10px;
+right:10px;
+background:black;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* FORM */
+
+.form-box{
+background:white;
+padding:25px;
+width:350px;
+margin:30px auto;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+.form-box input{
+width:90%;
+padding:12px;
+margin:10px;
+background:#d9d9d9;
+border:none;
+border-radius:5px;
+}
+
+.contact-info{
+margin-top:20px;
+font-size:18px;
+}
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:10px;
+margin-top:20px;
+}
+
+</style>
+
+<script>
+
+function showPage(page){
+
+document.getElementById("home").style.display="none";
+document.getElementById("bikes").style.display="none";
+document.getElementById("contact").style.display="none";
+
+document.getElementById(page).style.display="block";
+
+}
+
+function buyBike(bike){
+
+document.getElementById("orderForm").style.display="block";
+document.getElementById("bikeName").value = bike;
+
+}
+
+/* MUTE / UNMUTE */
+
+function toggleMute(){
+
+var music=document.getElementById("bgmusic");
+
+music.muted=!music.muted;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bgmusic" autoplay loop>
+<source src="bike-sound.mp3" type="audio/mp3">
+</audio>
+
+<button class="mute-btn" onclick="toggleMute()">🔇 Mute</button>
+
+<header>
+<h1> 🐦‍🔥 Phoenix Bike Showroom</h1>
+<p>Unique Bike Collection</p>
+</header>
+
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('bikes')">Super Bikes</a>
+<a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<div class="container">
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page home-bg" style="display:block;">
+<h1 class="home-title">SUPER BIKES</h1>
+</div>
+
+<!-- BIKES PAGE -->
+
+<div id="bikes" class="page">
+
+<div class="superbike">
+<img src="BMWS 1000 RR.png">
+<h3>BMW S 1000 RR</h3>
+<p>Price: ₹22,00,000</p>
+<button onclick="buyBike('BMW S 1000 RR')">Buy</button>
+</div>
+
+<div class="superbike">
+<img src="Screenshot 2026-03-13 085741.png">
+<h3>Ducati SuperSport 950</h3>
+<p>Price: ₹16,98,548</p>
+<button onclick="buyBike('Ducati SuperSport 950')">Buy</button>
+</div>
+
+<div class="superbike">
+<img src="Screenshot 2026-03-13 093834.png">
+<h3>Kawasaki 2025</h3>
+<p>Price: ₹90,00,000</p>
+<button onclick="buyBike('Kawasaki 2025')">Buy</button>
+</div>
+
+<div class="superbike">
+<img src="kawasaki ninja h2r.png">
+<h3>Kawasaki Ninja H2R</h3>
+<p>Price: ₹80,00,000</p>
+<button onclick="buyBike('Kawasaki Ninja H2R')">Buy</button>
+</div>
+
+<div class="superbike">
+<img src="Screenshot 2026-03-13 095117.png">
+<h3>Boss Hoss 389 V8</h3>
+<p>Price: ₹63,86,628</p>
+<button onclick="buyBike('Boss Hoss 389 V8')">Buy</button>
+</div>
+
+<!-- ORDER FORM -->
+
+<div id="orderForm" class="form-box" style="display:none;">
+
+<h3>Fill Your Details</h3>
+
+<form>
+
+<input type="text" placeholder="Enter Your Name" required>
+<input type="tel" placeholder="Mobile Number" required>
+<input type="email" placeholder="Email Address" required>
+<input type="text" placeholder="Address" required>
+
+<input type="text" id="bikeName" readonly>
+
+<br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<div class="contact-info">
+
+<p><b>Contact us for further information</b></p>
+
+<p>
+📍 Phoenix Bike Showroom<br>
+Gachibowli Street No 6<br>
+Road Number 3<br>
+Opposite of IMB Private Limited
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTACT PAGE -->
+
+<div id="contact" class="page">
+
+<h2>Contact Us</h2>
+
+<p>📱 Mobile: 8688487605</p>
+<p>📧 Email: phoenixbikeshowroom@gmail.com</p>
+
+</div>
+
+</div>
+
+<footer>
+<p>© Phoenix Bike Showroom</p>
+</footer>
+
+</body>
+</html>
